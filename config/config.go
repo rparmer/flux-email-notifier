@@ -8,19 +8,21 @@ import (
 )
 
 type config struct {
-	Server  server
-	Mailgun mailgun
-	From    contact
-	To      contact
+	Server server
+	SMTP   smtp
+	From   contact
+	To     contact
 }
 
 type server struct {
 	Port int
 }
 
-type mailgun struct {
-	Key    string
-	Domain string
+type smtp struct {
+	Address  string
+	Port     int
+	Username string
+	Password string
 }
 
 type contact struct {
@@ -46,13 +48,15 @@ func init() {
 	v.AutomaticEnv()
 
 	// Map environment variables to structs
-	v.BindEnv("mailgun.key", "FEN_MAILGUN_KEY")
-	v.BindEnv("mailgun.domain", "FEN_MAILGUN_DOMAIN")
+	v.BindEnv("server.port", "FEN_SERVER_PORT")
+	v.BindEnv("smtp.address", "FEN_SMTP_ADDRESS")
+	v.BindEnv("smtp.port", "FEN_SMTP_PORT")
+	v.BindEnv("smtp.username", "FEN_SMTP_USERNAME")
+	v.BindEnv("smtp.password", "FEN_SMTP_PASSWORD")
 	v.BindEnv("from.name", "FEN_FROM_NAME")
 	v.BindEnv("from.address", "FEN_FROM_ADDRESS")
 	v.BindEnv("to.name", "FEN_TO_NAME")
 	v.BindEnv("to.address", "FEN_TO_ADDRESS")
-	v.BindEnv("server.port", "FEN_SERVER_PORT")
 
 	// Configure default values
 	v.SetDefault("server.port", 3000)
